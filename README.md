@@ -74,9 +74,11 @@ services:
     image: vaultwarden/server:1.38.0
     container_name: vaultwarden
     restart: unless-stopped
+    ports:
+      - "8080:80"
     environment:
-      DOMAIN: "https://192.168.1.50"
-      SIGNUPS_ALLOWED: "true" # À passer à false après la création du compte
+      DOMAIN: « domain a modifier"
+      SIGNUPS_ALLOWED: "true"
       TZ: "Europe/Paris"
     volumes:
       - ./vw-data:/data
